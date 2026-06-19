@@ -1,5 +1,3 @@
-# veloride_spb_to_sortavala
-<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -460,36 +458,6 @@ function renderResults(votes) {
     votesList.innerHTML = '';
   }
 }
- 
-function escapeHtml(str){
-  const d = document.createElement('div');
-  d.textContent = str;
-  return d.innerHTML;
-}
- 
-submitBtn.addEventListener('click', async () => {
-  if (selectedAmt === null || isNaN(selectedAmt) || selectedAmt <= 0) {
-    statusMsg.style.color = '#E3A36B';
-    statusMsg.textContent = 'Выберите вариант суммы.';
-    return;
-  }
-  submitBtn.disabled = true;
-  statusMsg.style.color = '#BFE3C6';
-  statusMsg.textContent = 'Отправляю...';
- 
-  const votes = await loadVotes();
-  votes.push({ amount: selectedAmt, comment: commentInput.value.trim(), ts: Date.now() });
-  const ok = await saveVotes(votes);
- 
-  if (ok) {
-    statusMsg.textContent = '✓ Учтено, спасибо!';
-    renderResults(votes);
-  } else {
-    statusMsg.style.color = '#E3A36B';
-    statusMsg.textContent = 'Не удалось сохранить, попробуйте ещё раз.';
-  }
-  submitBtn.disabled = false;
-});
  
 // initial load
 loadVotes().then(renderResults);
